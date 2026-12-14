@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo — Essência Rústica</title>
+<meta name="description" content="Catálogo de peças artesanais em madeira maciça da Essência Rústica. Sob encomenda. São Leopoldo/RS.">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css');
+:root{
+  --branco:#FBFAF7;--puro:#fff;--madeira:#6B4A32;--escura:#3A2A1E;--media:#8A6648;
+  --clara:#B89170;--verde:#3E5A3C;--verde-escuro:#2F4830;--verde-suave:#EBEFE7;--linha:#E7DFD3;
+  --sombra:0 1px 2px rgba(58,42,30,.06),0 8px 24px rgba(58,42,30,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Variable",system-ui,sans-serif;color:var(--escura);background:var(--branco);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Fraunces Variable",Georgia,serif;font-weight:560;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* topbar */
+.top{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces Variable",serif;font-weight:600;font-size:19px;color:var(--escura)}
+.brand .mk{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--media),var(--madeira));display:grid;place-items:center;color:#fff;font-size:16px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:999px;border:1.5px solid var(--linha);color:var(--madeira);transition:.2s}
+.chip:hover{border-color:var(--clara);background:var(--puro)}
+.chip.wa{background:var(--verde);color:#fff;border-color:var(--verde)}
+.chip.wa:hover{background:var(--verde-escuro)}
+
+/* hero */
+.hero{text-align:center;padding:60px 0 40px}
+.hero .eyebrow{color:var(--verde);font-weight:600;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6vw,56px);color:var(--escura)}
+.hero p{margin:18px auto 0;max-width:52ch;color:#60493a;font-size:17px}
+
+/* categorias */
+.cat{padding:34px 0;border-top:1px solid var(--linha)}
+.cat-head{margin-bottom:20px}
+.cat-head .tag{display:inline-flex;align-items:center;gap:8px;color:var(--verde);font-weight:600;font-size:13px;letter-spacing:.03em;margin-bottom:8px}
+.cat-head .tag::before{content:"";width:22px;height:1.5px;background:var(--clara)}
+.cat-head h2{font-size:clamp(23px,3.5vw,30px);color:var(--escura)}
+.cat-head p{margin-top:8px;color:#6d5847;font-size:15.5px;max-width:70ch}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal .g{aspect-ratio:1/1;border-radius:12px;overflow:hidden;cursor:zoom-in;border:1px solid var(--linha);background:#eee;position:relative}
+.gal .g img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gal .g:hover img{transform:scale(1.05)}
+.gal .g::after{content:"⤢";position:absolute;right:8px;bottom:7px;width:26px;height:26px;border-radius:7px;background:rgba(58,42,30,.55);color:#fff;display:grid;place-items:center;font-size:13px;opacity:0;transition:.2s}
+.gal .g:hover::after{opacity:1}
+
+@media(max-width:820px){.gal{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.gal{grid-template-columns:repeat(2,1fr);gap:9px}.top .brand span.t{display:none}}
+
+/* rodapé */
+footer{background:linear-gradient(160deg,var(--madeira),#45301f);color:#f4ece3;margin-top:40px;padding:56px 0 40px;text-align:center}
+footer .rule{width:30px;height:2.5px;background:#c79a62;margin:0 auto 20px}
+footer h2{color:#fff;font-size:clamp(26px,4vw,36px);margin-bottom:12px}
+footer p{color:#e7d9ca;max-width:46ch;margin:0 auto 26px;font-size:16px}
+footer .frow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+footer .fchip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px}
+footer .fchip.wa{background:#fff;color:var(--escura)}
+footer .fchip.ig{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+footer .fchip.site{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+footer small{color:#d8c7b4;font-size:13px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(28,20,13,.93);display:none;align-items:center;justify-content:center;padding:28px}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:none;font-size:22px;cursor:pointer}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:none;font-size:24px;cursor:pointer}
+.lb .prev{left:18px}.lb .next{right:18px}
+.lb .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#e7d9ca;font-size:14px}
+.lb .x:hover,.lb .nav:hover{background:rgba(255,255,255,.26)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a href="#topo" class="brand"><span class="mk">❧</span> <span class="t">Essência Rústica</span></a>
+    <div class="top-links">
+      <a href="https://claude.ai/artifact/8aKeDXLh7JTEXhr4kYmBDz" target="_blank" rel="noopener" class="chip">🌐 Site</a>
+      <a href="https://instagram.com/essencia.rustica" target="_blank" rel="noopener" class="chip">📷 Instagram</a>
+      <a href="#" data-wa class="chip wa">💬 WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="eyebrow">Catálogo · Marcenaria artesanal</div>
+    <h1>Essência Rústica</h1>
+    <p>Peças únicas em madeira maciça, feitas à mão e sob encomenda. Toque em qualquer foto pra ampliar.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Cadeiras Adirondack</div><h2>Conforto pro jardim e a piscina</h2><p>Feitas pra área externa — jardim, varanda e beira de piscina. Em pinus autoclavado tratado, alta durabilidade. Acabamento em stain impregnante — fosco, semibrilho ou brilho. Outras madeiras sob consulta.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/01a.jpg"></div><div class="g"><img loading="lazy" src="img/01b.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Lareiras ecológicas</div><h2>O aconchego do fogo, sem fumaça</h2><p>Lareiras de inverno a etanol, em bloco único ou emendado, em madeira de demolição ou dormente de trem. Queimador e tampa em inox ou oxidado.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/04a.jpg"></div><div class="g"><img loading="lazy" src="img/04b.jpg"></div><div class="g"><img loading="lazy" src="img/04c.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Mesas de centro</div><h2>A bolacha de tronco no centro da sala</h2><p>Borda orgânica, a partir de 50 cm de diâmetro, sem limite de tamanho. Pés de ferro, de madeira ou com rodízio. Resinada ou natural, em verniz PU alto brilho ou acetinado.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/06b.jpg"></div><div class="g"><img loading="lazy" src="img/05a.jpg"></div><div class="g"><img loading="lazy" src="img/06a.jpg"></div><div class="g"><img loading="lazy" src="img/05c.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Aparadores</div><h2>Pro hall, atrás do sofá, onde você quiser</h2><p>Em madeira de demolição e madeiras de lei — peroba rosa, dormente e outras. Fazemos também a restauração daquela peça de valor afetivo da família, criando junto com você.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/10a.jpg"></div><div class="g"><img loading="lazy" src="img/07a.jpg"></div><div class="g"><img loading="lazy" src="img/09a.jpg"></div><div class="g"><img loading="lazy" src="img/08a.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Cubas de banheiro</div><h2>Peça única pro seu lavabo</h2><p>Bancada suspensa em peroba rosa de borda orgânica, totalmente resinada e à prova d'água. Sob medida, exclusiva, pra cliente exigente.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/02a.jpg"></div><div class="g"><img loading="lazy" src="img/02b.jpg"></div><div class="g"><img loading="lazy" src="img/03a.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Tábuas personalizadas e cabideiros</div><h2>A sua marca na madeira</h2><p>Tábuas de reconhecimento, cabideiros, porta-chaves, porta-kimono e porta-chapéu, peças de presente e divulgação. Vários formatos e madeiras, com ganchos em ferro, madeira ou ferradura.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/11a.jpg"></div><div class="g"><img loading="lazy" src="img/13a.jpg"></div><div class="g"><img loading="lazy" src="img/14a.jpg"></div><div class="g"><img loading="lazy" src="img/15a.jpg"></div><div class="g"><img loading="lazy" src="img/12a.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Tábuas, gamelas e fruteiras</div><h2>Da cozinha pra mesa</h2><p>Tábuas de frios e de carne especiais — com farinheira ou gamela embutida —, gamelas avulsas ou em conjunto com a tábua de corte, e fruteiras de borda orgânica. Sob medida e exclusivo.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/gamela1.jpg"></div><div class="g"><img loading="lazy" src="img/gamela2.jpg"></div><div class="g"><img loading="lazy" src="img/frut1.jpg"></div><div class="g"><img loading="lazy" src="img/frut2.jpg"></div><div class="g"><img loading="lazy" src="img/tserv1.jpg"></div><div class="g"><img loading="lazy" src="img/ogro1.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Mesas de jantar</div><h2>A mesa que reúne a família</h2><p>Tampos de madeira maciça, redondos, sobre base de madeira ou fibra natural. No tamanho e no acabamento que você precisa.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/mesa1.jpg"></div><div class="g"><img loading="lazy" src="img/mesa2.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Luminárias</div><h2>Luz quente na madeira</h2><p>Linha de luminárias de decoração — troncos e raízes trabalhados, com lâmpada de filamento, o ponto de charme do ambiente.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/lumi1.jpg"></div><div class="g"><img loading="lazy" src="img/lumi2.jpg"></div></div>
+  </section>
+
+  <section class="cat">
+    <div class="cat-head"><div class="tag">Sob medida</div><h2>O que você imaginar, a gente faz</h2><p>Portas e portinhas de balcão e armário, prateleiras e prateleiras de canto, mesa de café na cama e outras soluções sob medida — criadas junto com você.</p></div>
+    <div class="gal"><div class="g"><img loading="lazy" src="img/camamesa1.jpg"></div><div class="g"><img loading="lazy" src="img/balcao1.jpg"></div><div class="g"><img loading="lazy" src="img/estante1.jpg"></div><div class="g"><img loading="lazy" src="img/prat1.jpg"></div><div class="g"><img loading="lazy" src="img/armalto.jpg"></div><div class="g"><img loading="lazy" src="img/jardineira1.jpg"></div></div>
+  </section>
+
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>Personalizamos a sua peça</h2>
+    <p>Tem uma ideia, uma medida ou uma madeira em mente? Chame a gente — a gente cria junto com você.</p>
+    <div class="frow">
+      <a href="#" data-wa class="fchip wa">💬 Falar no WhatsApp</a>
+      <a href="https://instagram.com/essencia.rustica" target="_blank" rel="noopener" class="fchip ig">📷 @essencia.rustica</a>
+      <a href="https://claude.ai/artifact/8aKeDXLh7JTEXhr4kYmBDz" target="_blank" rel="noopener" class="fchip site">🌐 Ver o site</a>
+    </div>
+    <small>Essência Rústica · Marcenaria artesanal em madeira maciça · São Leopoldo e região · RS</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Fechar">✕</button>
+  <button class="nav prev" id="lbp" aria-label="Anterior">‹</button>
+  <img id="lbimg" src="" alt="">
+  <button class="nav next" id="lbn" aria-label="Próxima">›</button>
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<script>
+  // WhatsApp (troca o número depois: 55 + DDD + número, só dígitos)
+  var tel='5551981884729';
+  var msg=encodeURIComponent('Olá! Vi o catálogo da Essência Rústica e quero um orçamento.');
+  document.querySelectorAll('[data-wa]').forEach(function(a){a.href=tel?('https://wa.me/'+tel+'?text='+msg):'#contato';});
+
+  // Lightbox
+  var imgs=[].slice.call(document.querySelectorAll('.gal .g img'));
+  var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbcap=document.getElementById('lbcap');
+  var idx=0;
+  function cap(i){var sec=imgs[i].closest('.cat');var t=sec?sec.querySelector('.cat-head .tag').textContent:'';return t+' · '+(i+1)+'/'+imgs.length;}
+  function open(i){idx=i;lbimg.src=imgs[i].src;lbcap.textContent=cap(i);lb.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  function go(d){idx=(idx+d+imgs.length)%imgs.length;lbimg.src=imgs[idx].src;lbcap.textContent=cap(idx);}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbp').addEventListener('click',function(e){e.stopPropagation();go(-1);});
+  document.getElementById('lbn').addEventListener('click',function(e){e.stopPropagation();go(1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+</script>
+</body>
+</html>
